@@ -1,5 +1,8 @@
 // Tenemos un li de productos
 
+//MODIFICACIONES:
+
+//Las constantes dentro del arreglo están correctas.
 const productos = [
   {nombre: "Zapato negro", tipo: "zapato", color: "negro", img: "./taco-negro.jpg"},
   {nombre: "Zapato azul", tipo: "zapato", color: "azul", img: "./taco-azul.jpg"},
@@ -8,7 +11,7 @@ const productos = [
   {nombre: "Zapato rojo", tipo: "zapato", color: "rojo", img: "./zapato-rojo.jpg"}
 ]
 
-const li = document.getElementsByName("lista-de-productos")
+const li = document.getElementById("lista-de-productos") //Se cambió el getElementByName por ID.
 const $i = document.querySelector('.input');
 
 for (let i = 0; i < productos.length; i++) {
@@ -28,6 +31,9 @@ for (let i = 0; i < productos.length; i++) {
   li.appendChild(d)
 }
 
+const filtrado = (productos = [], texto) => {
+  return productos.filter(item => item.tipo.includes(texto) || item.color.includes(texto));
+}  
 displayProductos(productos)
 const botonDeFiltro = document.querySelector("button");
 
@@ -36,28 +42,9 @@ botonDeFiltro.onclick = function() {
     li.removeChild(li.firstChild);
   }
 
-  const texto = $i.value;
+  const texto = $i.value.trim(); //Se agrega el método .trim() para eliminar espacios en blanco al inicio y al final del texto.
   console.log(texto);
   const productosFiltrados = filtrado(productos, texto );
+  displayProductos(productosFiltrados); //Se muestran los productos filtrados.
 
-  for (let i = 0; i < productosFiltrados.length; i++) {
-    var d = document.createElement("div")
-    d.classList.add("producto")
-  
-    var ti = document.createElement("p")
-    ti.classList.add("titulo")
-    ti.textContent = productosFiltrados[i].nombre
-    
-    var imagen = document.createElement("img");
-    imagen.setAttribute('src', productosFiltrados[i].img);
-  
-    d.appendChild(ti)
-    d.appendChild(imagen)
-  
-    li.appendChild(d)
-  }
 }
-
-const filtrado = (productos = [], texto) => {
-  return productos.filter(item => item.tipo.includes(texto) || item.color.includes(texto));
-}  
